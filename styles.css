@@ -418,3 +418,88 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* ── Sponsors section ───────────────────────────────────────────── */
+.sponsors {
+  background: var(--cream);
+}
+.sponsors-grid {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.sponsor-tier {
+  flex: 1 1 220px;
+}
+.sponsor-tier-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 16px;
+}
+.sponsor-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.sponsor-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 24px;
+  background: #fff;
+  height: 112px;
+}
+.sponsor-logo-card img {
+  display: block;
+  max-height: 82px;
+  max-width: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.sponsor-logo-title img {
+  max-height: 92px;
+  max-width: 260px;
+}
+.sponsor-logo-wide img {
+  max-width: 300px;
+}
+
+/* ── Nested schedule sub-lists ──────────────────────────────────── */
+.schedule-card ul ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: circle;
+}
+.schedule-card ul ul li {
+  font-size: 13px;
+  opacity: .88;
+}
+.hl-green {
+  color: #0b7a3e;
+  font-weight: 700;
+}
+
+.hl-blue {
+  color: #16189c;
+  font-weight: 700;
+}
+
+.hl-bold {
+  font-weight: 700;
+}
+
+sup {
+  font-size: 0.68em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.45em;
+}
