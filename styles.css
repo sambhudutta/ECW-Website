@@ -125,10 +125,10 @@ button { font: inherit; }
 }
 .hero-tagline {
   margin: 14px 0 20px;
-  color: #58715a;
+  color: #173d2b;
   font-family: Georgia, serif;
   font-size: 19px;
-  font-style: italic;
+  font-weight: 800;
 }
 .date-card {
   width: max-content;
