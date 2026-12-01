@@ -176,6 +176,9 @@ button { font: inherit; }
   text-transform: uppercase;
   letter-spacing: 2.2px;
 }
+.section-heading .kicker-lg {
+  font-size: clamp(24px, 3.2vw, 50px);
+}
 .section-heading h2, .sense h2 {
   margin: 0;
   font-family: "Manrope", sans-serif;
@@ -232,6 +235,9 @@ button { font: inherit; }
 .sense { background: #fff; }
 .sense-card { padding: 50px; background: linear-gradient(135deg, #eef5df, #dcebbd); border-left: 8px solid var(--lime); }
 .sense-card p { max-width: 600px; line-height: 1.8; color: #526456; }
+.sense-card ul.host-programmes { max-width: 720px; margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sense-card ul.host-programmes li { margin: 0; color: #526456; font-size: 15px; line-height: 1.6; }
+.sense-card ul.host-programmes li strong { color: #2f4a34; }
 .text-link { display: inline-block; margin-top: 15px; color: var(--green); font-weight: 800; }
 .text-link span { margin-left: 8px; transition: margin .2s; }
 .text-link:hover span { margin-left: 14px; }
@@ -472,11 +478,32 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
   max-width: 300px;
 }
 
-/* ── Nested schedule sub-lists ──────────────────────────────────── */
+.sponsor-link { margin-top: 18px; background: none; border: none; cursor: pointer; padding: 0; font: inherit; color: var(--green); }
+.modal { position: fixed; inset: 0; z-index: 1000; display: none; }
+.modal.open { display: block; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.6); }
+.modal-panel { position: relative; max-width: 900px; margin: 4vh auto; background: #fff; border-radius: 12px; padding: 20px; max-height: 92vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; }
+.modal-header h2 { margin: 0; }
+.modal-sub { font-weight: 700; color: var(--green); }
+.modal-org { color: #555; }
+.tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.tier-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; border-left: 4px solid #d4af37; background: linear-gradient(135deg, #fffaf0, #fff); }
+.tier-title { border-left-color: #87ceeb; background: linear-gradient(135deg, #eaf6fd, #fff); }
+.tier-platinum { border-left-color: #a8a8a8; background: linear-gradient(135deg, #f2f2f2, #fff); }
+.tier-gold { border-left-color: #d4af37; background: linear-gradient(135deg, #fff8e1, #fff); }
+.tier-silver { border-left-color: #c0c0c0; background: linear-gradient(135deg, #f5f5f5, #fff); }
+.modal-note { margin-top: 12px; font-weight: 800; color: #333; border: 2px solid #d4af37; padding: 8px 12px; border-radius: 8px; background: #fff8e1; text-align: center; }
+.tier-card h3 { margin: 0 0 6px; }
+.tier-exclusive { font-size: 12px; color: #777; }
+.tier-price { font-weight: 800; color: var(--green); margin: 0 0 10px; }
+.tier-card ul { padding-left: 18px; margin: 0; }
+.modal-contact { margin-top: 20px; }
+@media (max-width: 700px) { .tier-grid { grid-template-columns: 1fr; } }
 .schedule-card ul ul {
   margin-top: 6px;
   padding-left: 18px;
-  list-style: circle;
+  list-style: none;
 }
 .schedule-card ul ul li {
   font-size: 13px;

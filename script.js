@@ -28,8 +28,22 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 740 && nav.classList.contains("open")) {
-    setMenuOpen(false);
-  }
-});
+const sponsorOpen = document.getElementById("sponsorship-open");
+const sponsorModal = document.getElementById("sponsorship-modal");
+function openSponsorModal() {
+  sponsorModal.classList.add("open");
+  sponsorModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeSponsorModal() {
+  sponsorModal.classList.remove("open");
+  sponsorModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+if (sponsorOpen) sponsorOpen.addEventListener("click", openSponsorModal);
+if (sponsorModal) {
+  sponsorModal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeSponsorModal));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sponsorModal.classList.contains("open")) closeSponsorModal();
+  });
+}
