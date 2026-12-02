@@ -1,6 +1,9 @@
 const topbar = document.querySelector(".topbar");
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector(".nav");
+const aboutBtn = document.querySelector(".nav-about");
+const dropdown = document.querySelector(".nav-dropdown");
+const submenu = document.querySelector(".nav-submenu");
 
 function setMenuOpen(open) {
   nav.classList.toggle("open", open);
@@ -15,9 +18,31 @@ nav.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
 });
 
+if (aboutBtn && dropdown && submenu) {
+  aboutBtn.addEventListener("click", (event) => {
+    const open = !dropdown.classList.contains("open");
+    dropdown.classList.toggle("open", open);
+    aboutBtn.setAttribute("aria-expanded", String(open));
+    event.stopPropagation();
+  });
+
+  submenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      dropdown.classList.remove("open");
+      aboutBtn.setAttribute("aria-expanded", "false");
+      setMenuOpen(false);
+    });
+  });
+}
+
 document.addEventListener("click", (event) => {
   if (nav.classList.contains("open") && !topbar.contains(event.target)) {
     setMenuOpen(false);
+    if (aboutBtn) aboutBtn.setAttribute("aria-expanded", "false");
+  }
+  if (dropdown && !dropdown.contains(event.target)) {
+    dropdown.classList.remove("open");
+    if (aboutBtn) aboutBtn.setAttribute("aria-expanded", "false");
   }
 });
 
@@ -25,6 +50,12 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && nav.classList.contains("open")) {
     setMenuOpen(false);
     menuButton.focus();
+    if (aboutBtn) aboutBtn.setAttribute("aria-expanded", "false");
+  }
+  if (event.key === "Escape" && dropdown && dropdown.classList.contains("open")) {
+    dropdown.classList.remove("open");
+    if (aboutBtn) aboutBtn.setAttribute("aria-expanded", "false");
+    aboutBtn.focus();
   }
 });
 

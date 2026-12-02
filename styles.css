@@ -6,6 +6,12 @@
   --blue: #1c87a8;
   --coral: #f06d45;
   --line: #d9e2d2;
+  --hl-1: #1e6b3b;
+  --hl-2: #1b5694;
+  --hl-3: #b47b00;
+  --sense-lime: #96cc39;
+  --sense-sky: #67c5ff;
+  --sense-gold: #f5c22b;
 }
 
 * { box-sizing: border-box; }
@@ -55,8 +61,31 @@ button { font: inherit; }
 .nav-register:hover { background: var(--green); color: #fff; }
 .menu-button { display: none; }
 
+.nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+.nav-about { background: none; border: none; font: inherit; color: inherit; font-weight: 700; cursor: pointer; padding: 0; position: relative; }
+.nav-about::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%; bottom: -7px;
+  height: 2px; background: var(--green); transition: right .25s;
+}
+.nav-about:hover::after { right: 0; }
+.nav-submenu {
+  position: absolute; top: 100%; left: 0; min-width: 170px;
+  background: #fff; border: 1px solid rgba(69,163,47,.15); border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: all .25s ease; padding: 8px 0; z-index: 50; display: none;
+}
+.nav-dropdown.open .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); display: block; }
+.nav-submenu a {
+  display: block; padding: 8px 16px; color: inherit; text-decoration: none;
+  font-weight: 600; font-size: 13px; white-space: nowrap;
+}
+.nav-submenu a:hover { background: rgba(69,163,47,.08); color: var(--green); }
+
 .hero {
-  min-height: 620px;
+  min-height: 520px;
   position: relative;
   overflow: hidden;
   display: grid;
@@ -134,14 +163,14 @@ button { font: inherit; }
   width: max-content;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
+  gap: 10px;
+  padding: 8px 12px;
   background: var(--ink);
   color: #fff;
   transform: rotate(-1deg);
   box-shadow: 8px 8px 0 var(--lime);
 }
-.date-day { font-family: "Manrope"; font-size: 30px; line-height: 1; }
+.date-day { font-family: "Manrope"; font-size: 24px; line-height: 1; }
 .date-month { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.35); font-size: 12px; line-height: 1.25; text-transform: uppercase; letter-spacing: 1px; }
 .date-month strong { color: #b9d95b; font-size: 16px; }
 
@@ -187,7 +216,7 @@ button { font: inherit; }
   letter-spacing: -2.5px;
 }
 .about { background: #fff; }
-.about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
+.about-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
 .about-main .lead { margin-top: 0; font-family: Georgia, serif; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.55; }
 .about-main p { color: #536775; line-height: 1.85; }
 .vision-card {
@@ -203,6 +232,49 @@ button { font: inherit; }
 }
 .vision-number { font-family: "Manrope"; font-size: 110px; line-height: .8; color: var(--lime); }
 .vision-card p { max-width: 230px; line-height: 1.6; }
+.vision-honors { margin: 16px 0 0; padding: 0; list-style: none; color: #fff; }
+.vision-honors li { font-size: 13px; line-height: 1.7; margin-bottom: 6px; color: #d7e3d4; }
+.vision-honors li::before { content: "▸ "; color: var(--lime); font-weight: 800; }
+
+/* ── SENSE highlight card (matches vision-card style) ─────────────────────── */
+.sense-highlight-card {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  color: #fff;
+  background: #0c2842;
+  border-radius: 4px;
+  box-shadow: 18px 18px 0 #e6efcf;
+}
+.sense-number {
+  font-family: "Manrope";
+  font-size: 110px;
+  line-height: .8;
+  color: var(--sense-lime);
+}
+.sense-highlight-card p {
+  max-width: 230px;
+  line-height: 1.6;
+}
+.sense-honors {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+}
+.sense-honors li {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+  color: #d7e3d4;
+}
+.sense-honors li::before { content: "▸ "; color: var(--sense-lime); font-weight: 800; }
+.hl-sense-lime { color: var(--sense-lime); font-weight: 700; }
+.hl-sense-sky { color: var(--sense-sky); font-weight: 700; }
+.hl-sense-gold { color: var(--sense-gold); font-weight: 700; }
+
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 70px; border-top: 1px solid var(--line); }
 .pillars article { position: relative; padding: 30px 40px 10px 0; border-right: 1px solid var(--line); }
 .pillars article + article { padding-left: 40px; }
@@ -210,6 +282,27 @@ button { font: inherit; }
 .pillars span { color: var(--lime); font-family: "Manrope"; font-size: 13px; font-weight: 800; }
 .pillars h3 { margin: 12px 0 6px; font-family: "Manrope"; font-size: 21px; }
 .pillars p { margin: 0; color: #6b7c84; }
+
+/* ── The Initiative Section ───────────────────────────────────── */
+.initiative { background: #fff; }
+.initiative .initiative-content { margin-top: 40px; }
+.initiative .initiative-content .lead { margin-top: 0; font-family: Georgia, serif; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.55; }
+.initiative .initiative-content p { color: #536775; line-height: 1.85; }
+
+/* ── About University Section ─────────────────────────────────── */
+.about-university { background: #fff; }
+.about-university-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
+.university-content p { color: #536775; line-height: 1.85; }
+
+/* ── About School Section ─────────────────────────────────────── */
+.about-school { background: #fff; }
+.about-school-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
+.school-content p { color: #536775; line-height: 1.85; }
+
+@media (max-width: 740px) {
+  .about-university-grid,
+  .about-school-grid { grid-template-columns: 1fr; gap: 28px; }
+}
 
 .schedule { background: var(--cream); }
 .schedule-title p { margin: 16px 0 0; color: #6b7c84; font-size: 17px; }
@@ -284,6 +377,7 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
   .orbit-two { width: 184px; height: 184px; }
   .event-logo { width: min(100%, 300px); }
   .schedule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-glance-grid, .glance-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .committee-members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -354,6 +448,9 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
     text-align: center;
   }
   .nav .nav-register:hover, .nav .nav-register:active { background: #388b25; color: #fff; }
+  .nav-submenu { position: static; min-width: auto; box-shadow: none; border: none; padding: 0; background: transparent; opacity: 1; visibility: visible; transform: none; display: none; }
+  .nav-about[aria-expanded="true"] + .nav-submenu { display: block; }
+  .nav-submenu a { padding: 10px 14px; font-size: 14px; }
 }
 
 @media (max-width: 680px) {
@@ -390,6 +487,8 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
   .pillars h3 { margin: 8px 0 4px; font-size: 19px; }
   .schedule-title p { margin-top: 10px; font-size: 15px; }
   .schedule-grid { grid-template-columns: 1fr; margin-top: 28px; gap: 16px; }
+  .day-glance-grid, .glance-topics { grid-template-columns: 1fr; }
+  .glance-summary { font-size: 16px; }
   .schedule-card { min-height: 0; padding: 22px 18px; }
   .schedule-card header { flex-wrap: wrap; gap: 6px 12px; padding-bottom: 12px; }
   .schedule-card h3 { min-height: 0; margin: 14px 0 12px; font-size: 19px; }
@@ -478,7 +577,8 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
   max-width: 300px;
 }
 
-.sponsor-link { margin-top: 18px; background: none; border: none; cursor: pointer; padding: 0; font: inherit; color: var(--green); }
+.sponsor-link { margin-top: 18px; display: inline-block; background: #fff; border: 2px solid #d4af37; color: #333; cursor: pointer; padding: 10px 18px; font: inherit; font-weight: 700; border-radius: 8px; box-shadow: 0 2px 8px rgba(212,175,55,.25); transition: transform .15s, box-shadow .15s; }
+.sponsor-link:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(212,175,55,.4); background: #fff8e1; }
 .modal { position: fixed; inset: 0; z-index: 1000; display: none; }
 .modal.open { display: block; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.6); }
@@ -522,6 +622,84 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
 .hl-bold {
   font-weight: 700;
 }
+
+/* Highlight accents — crisp colored text with subtle tinted pill background */
+.hl-1,
+.hl-2,
+.hl-3 {
+  font-weight: 700;
+}
+.hl-1 { color: var(--hl-1); }
+.hl-2 { color: var(--hl-2); }
+.hl-3 { color: var(--hl-3); }
+
+.glance-summary {
+  max-width: 760px;
+  margin: 22px 0 0;
+  color: #536775;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.glance-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.glance-topics a {
+  display: block;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  background: #f9fbf6;
+}
+.glance-topics a:hover { border-color: #c9dfa4; background: #f3f8e9; }
+.glance-topics strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+}
+.glance-topics span { color: #6b7c84; font-size: 14px; line-height: 1.5; }
+.day-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+.day-glance {
+  display: grid;
+  gap: 8px;
+  padding: 22px 20px;
+  background: #fff;
+  border: 1px solid #dde5d5;
+  border-top: 5px solid var(--green);
+}
+.day-glance:hover { transform: translateY(-3px); }
+.day-glance time { color: #718083; font-size: 12px; font-weight: 700; }
+.day-glance h3 { margin: 4px 0 0; font-family: "Manrope", sans-serif; font-size: 20px; line-height: 1.25; }
+.glance-host { margin: 18px 0 0; color: #3d5344; font-size: 17px; }
+.role-glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.role-glance li {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: #f9fbf6;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+}
+.home-sponsors .coming-soon { color: var(--green); }
+.home-sponsor-contact { margin-top: 28px; }
+.home-sponsor-contact h3 { margin: 0 0 8px; font-family: "Manrope", sans-serif; font-size: 18px; }
+.home-sponsor-contact p { margin: 6px 0; color: #3d5344; }
+.home-sponsor-contact a { color: var(--green); font-weight: 700; }
+.home-sponsor-contact a:hover { text-decoration: underline; }
 
 sup {
   font-size: 0.68em;
