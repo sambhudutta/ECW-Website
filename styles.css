@@ -174,6 +174,30 @@ button { font: inherit; }
 .date-month { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.35); font-size: 12px; line-height: 1.25; text-transform: uppercase; letter-spacing: 1px; }
 .date-month strong { color: #b9d95b; font-size: 16px; }
 
+.walkathon-marquee {
+  width: 100%;
+  background: var(--green);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 12s linear infinite;
+}
+.marquee-text {
+  display: inline-block;
+  padding: 0 24px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 .hero-art { position: relative; z-index: 2; display: grid; place-items: center; }
 .hero-glow { position: absolute; border-radius: 50%; filter: blur(2px); }
 .hero-glow-one { width: 280px; height: 280px; right: 11%; top: 12%; background: rgba(181,218,82,.22); }
@@ -639,6 +663,11 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
   color: #536775;
   font-size: 18px;
   line-height: 1.7;
+}
+.glance-summary-wide {
+  max-width: none;
+  text-align: center;
+  margin: 22px auto 0;
 }
 .glance-topics {
   display: grid;
