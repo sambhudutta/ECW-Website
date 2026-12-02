@@ -90,7 +90,9 @@ button { font: inherit; }
   overflow: hidden;
   display: grid;
   grid-template-columns: 68% 32%;
-  background: linear-gradient(125deg, #eef6df 0%, #f7faec 58%, #dcebbd 100%);
+  background:
+    linear-gradient(90deg, rgba(238,246,223,.98) 0%, rgba(247,250,236,.96) 50%, rgba(247,250,236,.84) 72%, rgba(247,250,236,.58) 100%),
+    url("assets/vit-ap-campus-hero.png") center / cover no-repeat;
 }
 .hero::after {
   content: "";
@@ -317,6 +319,10 @@ button { font: inherit; }
 .about-university { background: #fff; }
 .about-university-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
 .university-content p { color: #536775; line-height: 1.85; }
+.about-photo { width: 100%; margin: 42px auto 0; }
+.about-photo img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 38px rgba(23,50,77,.12); }
+.about-photo-university { max-width: 760px; }
+.about-photo-school { max-width: 1080px; }
 
 /* ── About School Section ─────────────────────────────────────── */
 .about-school { background: #fff; }
@@ -326,6 +332,7 @@ button { font: inherit; }
 @media (max-width: 740px) {
   .about-university-grid,
   .about-school-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-photo { margin-top: 28px; }
 }
 
 .schedule { background: var(--cream); }
@@ -479,7 +486,15 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
 
 @media (max-width: 680px) {
   [id] { scroll-margin-top: 68px; }
-  .hero { min-height: 0; grid-template-columns: 1fr; padding-bottom: 36px; }
+  .hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding-bottom: 36px;
+    background-image:
+      linear-gradient(180deg, rgba(244,247,237,.98) 0%, rgba(244,247,237,.96) 55%, rgba(244,247,237,.82) 100%),
+      url("assets/vit-ap-campus-hero.png");
+    background-position: center, center 58%;
+  }
   .hero::after { width: 340px; height: 340px; right: -160px; bottom: -180px; }
   .hero-content { align-self: start; padding: 36px 20px 8px; }
   .hero h1 { font-size: clamp(32px, 9.2vw, 44px); line-height: 1.08; letter-spacing: -.035em; white-space: normal; }
@@ -707,6 +722,12 @@ footer > span { font-size: 12px; letter-spacing: 1px; }
 .day-glance:hover { transform: translateY(-3px); }
 .day-glance time { color: #718083; font-size: 12px; font-weight: 700; }
 .day-glance h3 { margin: 4px 0 0; font-family: "Manrope", sans-serif; font-size: 20px; line-height: 1.25; }
+@media (max-width: 900px) {
+  .day-glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .day-glance-grid { grid-template-columns: 1fr; }
+}
 .glance-host { margin: 18px 0 0; color: #3d5344; font-size: 17px; }
 .role-glance {
   display: flex;
