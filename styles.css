@@ -319,10 +319,8 @@ button { font: inherit; }
 .about-university { background: #fff; }
 .about-university-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 7vw; margin-top: 50px; align-items: center; }
 .university-content p { color: #536775; line-height: 1.85; }
-.about-photo { width: 100%; margin: 42px auto 0; }
-.about-photo img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 38px rgba(23,50,77,.12); }
-.about-photo-university { max-width: 760px; }
-.about-photo-school { max-width: 1080px; }
+.about-campus-image { overflow: hidden; aspect-ratio: 3 / 2; margin: 0; border-radius: 12px; box-shadow: 0 16px 38px rgba(23,50,77,.12); }
+.about-campus-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ── About School Section ─────────────────────────────────────── */
 .about-school { background: #fff; }
@@ -332,7 +330,7 @@ button { font: inherit; }
 @media (max-width: 740px) {
   .about-university-grid,
   .about-school-grid { grid-template-columns: 1fr; gap: 28px; }
-  .about-photo { margin-top: 28px; }
+  .about-campus-image { aspect-ratio: 16 / 10; }
 }
 
 .schedule { background: var(--cream); }
