@@ -5,6 +5,37 @@ const aboutBtn = document.querySelector(".nav-about");
 const dropdown = document.querySelector(".nav-dropdown");
 const submenu = document.querySelector(".nav-submenu");
 
+const launchOverlay = document.getElementById("launch-overlay");
+const launchButton = document.getElementById("launch-button");
+
+if (launchOverlay && launchButton) {
+  launchButton.addEventListener("click", () => {
+    if (launchButton.disabled) return;
+    launchButton.disabled = true;
+    launchButton.querySelector("span:first-child").textContent = "Launching...";
+
+    const colors = ["#a9d83f", "#67c5ff", "#f06d45", "#f5c22b", "#45a32f"];
+    for (let i = 0; i < 80; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "launch-confetti";
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.top = `${-5 - Math.random() * 20}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty("--confetti-x", `${-180 + Math.random() * 360}px`);
+      piece.style.setProperty("--confetti-r", `${360 + Math.random() * 720}deg`);
+      piece.style.animationDelay = `${Math.random() * .75}s`;
+      piece.style.animationDuration = `${1.35 + Math.random() * 1.1}s`;
+      launchOverlay.appendChild(piece);
+    }
+
+    window.setTimeout(() => launchOverlay.classList.add("revealing"), 950);
+    window.setTimeout(() => {
+      launchOverlay.classList.add("hidden");
+      document.body.classList.remove("launch-active");
+    }, 2850);
+  });
+}
+
 function setMenuOpen(open) {
   nav.classList.toggle("open", open);
   menuButton.setAttribute("aria-expanded", String(open));

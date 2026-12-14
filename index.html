@@ -10,7 +10,37 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="launch-active">
+  <div class="launch-overlay" id="launch-overlay" role="dialog" aria-modal="true" aria-labelledby="launch-title">
+    <div class="launch-background" aria-hidden="true">
+      <span class="launch-orbit launch-orbit-one"></span>
+      <span class="launch-orbit launch-orbit-two"></span>
+      <span class="launch-orbit launch-orbit-three"></span>
+      <span class="launch-energy-ring energy-ring-one"></span>
+      <span class="launch-energy-ring energy-ring-two"></span>
+      <span class="launch-particle particle-one"></span>
+      <span class="launch-particle particle-two"></span>
+      <span class="launch-particle particle-three"></span>
+      <span class="launch-particle particle-four"></span>
+      <span class="launch-particle particle-five"></span>
+      <span class="launch-particle particle-six"></span>
+      <span class="launch-spark spark-one"></span>
+      <span class="launch-spark spark-two"></span>
+      <span class="launch-spark spark-three"></span>
+    </div>
+    <div class="launch-content">
+      <img class="launch-vit-logo" src="assets/vit-ap-logo.png" alt="VIT-AP University">
+      <img class="launch-event-logo" src="assets/ecw-event-logo.svg" alt="Energy Conservation Week 2026">
+      <p class="launch-kicker">5<sup>th</sup> Energy Conservation Week</p>
+      <h1 id="launch-title">Protect Nature. <span>Power Progress.</span></h1>
+      <p class="launch-date">14–19 December 2026</p>
+      <button class="launch-button" id="launch-button" type="button">
+        <span>Launch the Website</span>
+        <span class="launch-button-icon" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
   <header class="topbar" id="top">
     <a class="brand" href="index.html" aria-label="VIT-AP Energy Conservation Week home">
       <img class="brand-logo" src="assets/vit-ap-logo.png" alt="VIT-AP University">
